@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awang Medidat — Senior Frontend & Fullstack Software Engineer</title>
+  <meta name="description" content="Software Engineer with 5+ years of experience specializing in React, Next.js, TypeScript, and React Native. Building scalable fintech & enterprise experiences." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              base: '#0b0f19',
+              elevated: '#0e1420',
+              card: '#101722',
+              button: '#111925',
+              tag: '#182230',
+              footer: '#0d1b20',
+            },
+            border: {
+              subtle: '#25303e',
+              timeline: '#2a3546',
+              footer: '#294047',
+            },
+            emeraldAccent: {
+              DEFAULT: '#10b981',
+              soft: '#62dbb0',
+              date: '#55d7ae',
+              bg: '#0d2926',
+              border: '#1a4a3f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #25303e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Modal & Toast animations */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-panel {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .project-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.2s ease;
+    }
+    .project-card:hover {
+      border-color: #36475c;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-[#f8fafc] selection:bg-[#10b981]/30 selection:text-[#62dbb0]">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#25303e]/60">
+    <nav class="max-w-[1440px] mx-auto flex items-center justify-between px-6 md:px-12 lg:px-[112px] py-5">
+      <a href="#about" class="font-bold text-[28px] leading-[1.5] tracking-[-1.5px] text-[#f8fafc] hover:text-[#10b981] transition-colors">
+        AM.
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
+        <a href="#about" data-i18n="nav.about" class="nav-link text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc] transition-colors">About</a>
+        <a href="#experience" data-i18n="nav.experience" class="nav-link text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc] transition-colors">Experience</a>
+        <a href="#projects" data-i18n="nav.projects" class="nav-link text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc] transition-colors">Projects</a>
+        <a href="#skills" data-i18n="nav.skills" class="nav-link text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc] transition-colors">Tech Stack</a>
+
+        <!-- Language Switcher -->
+        <div class="inline-flex items-center bg-[#101722] border border-[#25303e] rounded-[6px] p-0.5" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-[4px] font-mono text-[11px] bg-[#10b981] text-[#0b0f19] font-medium transition-colors">EN</button>
+          <button type="button" data-lang-btn="id" class="lang-btn px-2.5 py-1 rounded-[4px] font-mono text-[11px] text-[#94a3b8] hover:text-[#f8fafc] transition-colors">ID</button>
+        </div>
+
+        <a href="#contact" class="inline-flex items-center gap-2.5 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[14px] px-5 py-3.5 rounded-[6px] transition-colors">
+          <span data-i18n="nav.contact">Contact Me</span>
+          <img src="assets/icons/arrow.svg" alt="" class="w-[18px] h-[18px]" />
+        </a>
+      </div>
+
+      <!-- Mobile Actions -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <div class="inline-flex items-center bg-[#101722] border border-[#25303e] rounded-[6px] p-0.5" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-[4px] font-mono text-[10px] bg-[#10b981] text-[#0b0f19] font-medium transition-colors">EN</button>
+          <button type="button" data-lang-btn="id" class="lang-btn px-2 py-1 rounded-[4px] font-mono text-[10px] text-[#94a3b8] hover:text-[#f8fafc] transition-colors">ID</button>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center p-2 rounded-[6px] border border-[#25303e] bg-[#101722] text-[#f8fafc] hover:border-[#10b981] transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#25303e] bg-[#0b0f19] px-6 py-4 space-y-3">
+      <a href="#about" data-i18n="nav.about" class="mobile-nav-link block py-1.5 text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc]">About</a>
+      <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link block py-1.5 text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc]">Experience</a>
+      <a href="#projects" data-i18n="nav.projects" class="mobile-nav-link block py-1.5 text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc]">Projects</a>
+      <a href="#skills" data-i18n="nav.skills" class="mobile-nav-link block py-1.5 text-[14px] font-medium text-[#94a3b8] hover:text-[#f8fafc]">Tech Stack</a>
+      <a href="#contact" class="mobile-nav-link inline-flex items-center gap-2 bg-[#10b981] text-[#0b0f19] font-semibold text-[14px] px-4 py-2.5 rounded-[6px]">
+        <span data-i18n="nav.contact">Contact Me</span>
+        <img src="assets/icons/arrow.svg" alt="" class="w-4 h-4" />
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Metrics -->
+    <section id="about" class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] pt-12 md:pt-[68px]">
+      <div class="flex flex-col items-start gap-7">
+        <!-- Availability Badge -->
+        <div class="inline-flex items-center gap-2.5 bg-[#0d2926] border border-[#1a4a3f] px-3 py-[7px] rounded-full">
+          <img src="assets/icons/available-status.svg" alt="" class="w-[6px] h-[6px] animate-pulse" />
+          <span data-i18n="hero.badge" class="font-mono text-[12px] text-[#62dbb0] leading-[1.5]">
+            Available for Senior Frontend / Fullstack Roles
+          </span>
+        </div>
+
+        <!-- Hero Headline -->
+        <div class="flex flex-col gap-0.5 pb-1 w-full">
+          <p class="font-medium text-[20px] md:text-[25px] leading-[1.5] text-[#94a3b8]">
+            Awang Medidat —
+          </p>
+          <h1 data-i18n="hero.headline" class="font-semibold text-[36px] sm:text-[48px] lg:text-[66px] leading-[1.11] tracking-[-1.5px] lg:tracking-[-2.5px] text-[#f8fafc]">
+            Building Scalable Fintech &amp; Enterprise Web, PWA &amp; Mobile Experiences.
+          </h1>
+        </div>
+
+        <!-- Subtitle -->
+        <p data-i18n="hero.subtitle" class="text-[16px] md:text-[18px] leading-[1.5] text-[#94a3b8] max-w-[850px]">
+          Software Engineer with 5+ years of experience specializing in React, Next.js, TypeScript, and React Native. Proven track record shipping secure financial platforms and high-performance dashboards.
+        </p>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2.5 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[14px] px-5 py-3.5 rounded-[6px] transition-colors">
+            <span data-i18n="hero.ctaWork">View Selected Work</span>
+            <img src="assets/icons/arrow.svg" alt="" class="w-[18px] h-[18px]" />
+          </a>
+
+          <a id="download-cv-btn" href="assets/Awang_CV.pdf" download="Awang_CV.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-[#111925] hover:bg-[#182230] border border-[#25303e] text-[#f8fafc] font-semibold text-[14px] px-5 py-3.5 rounded-[6px] transition-colors">
+            <span data-i18n="hero.ctaCv">Download CV</span>
+            <img src="assets/icons/download.svg" alt="" class="w-[18px] h-[18px]" />
+          </a>
+
+          <div class="flex items-center gap-4 pl-2 sm:pl-4">
+            <a href="https://linkedin.com/in/awang-medidat/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-2 rounded-[6px] hover:bg-[#111925] transition-colors">
+              <img src="assets/icons/linkedin.svg" alt="LinkedIn" class="w-5 h-5" />
+            </a>
+            <a href="mailto:awangmedidat98@gmail.com?subject=Inquiry%20-%20Awang%20Medidat" aria-label="Send email to awangmedidat98@gmail.com" title="Email awangmedidat98@gmail.com" class="p-2 rounded-[6px] hover:bg-[#111925] transition-colors">
+              <img src="assets/icons/mail.svg" alt="Send Email" class="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 border-y border-[#25303e] py-8 md:py-[38px] mt-2">
+          <div class="flex flex-col gap-[5px]">
+            <span class="font-mono text-[32px] leading-[1.5] text-[#f8fafc]">5+</span>
+            <span data-i18n="metrics.yearsExp" class="text-[13px] leading-[1.5] text-[#94a3b8]">Years Experience</span>
+          </div>
+          <div class="flex flex-col gap-[5px] sm:pl-12 sm:border-l sm:border-[#25303e]/60">
+            <span class="font-mono text-[32px] leading-[1.5] text-[#f8fafc]">4+</span>
+            <span data-i18n="metrics.yearsFe" class="text-[13px] leading-[1.5] text-[#94a3b8]">Years Frontend Focus</span>
+          </div>
+          <div class="flex flex-col gap-[5px] sm:pl-12 sm:border-l sm:border-[#25303e]/60">
+            <span class="font-medium text-[26px] leading-[1.5] text-[#f8fafc]">Fintech &amp; BUMN</span>
+            <span data-i18n="metrics.scale" class="text-[13px] leading-[1.5] text-[#94a3b8]">Enterprise Scale</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section id="projects" class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] py-16 md:py-[88px]">
+      <div class="flex flex-col gap-8">
+        <!-- Section Heading -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2.5">
+            <span data-i18n="projects.eyebrow" class="font-mono text-[11px] leading-[1.5] text-[#10b981]">01 / SELECTED WORK</span>
+            <h2 data-i18n="projects.heading" class="font-semibold text-[28px] md:text-[36px] leading-[1.2] tracking-[-1.1px] text-[#f8fafc]">
+              Built for real-world complexity.
+            </h2>
+          </div>
+          <span class="font-mono text-[12px] leading-[1.5] text-[#94a3b8]">
+            Web · PWA · Mobile
+          </span>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+          <button type="button" data-filter="all" data-i18n="filter.all" class="filter-btn active px-3.5 py-1.5 rounded-[6px] font-mono text-[11px] border border-[#10b981] bg-[#0d2926] text-[#62dbb0] transition-colors">
+            All (4)
+          </button>
+          <button type="button" data-filter="web-pwa" data-i18n="filter.web" class="filter-btn px-3.5 py-1.5 rounded-[6px] font-mono text-[11px] border border-[#25303e] bg-[#101722] text-[#94a3b8] hover:text-[#f8fafc] transition-colors">
+            Web &amp; PWA
+          </button>
+          <button type="button" data-filter="mobile" data-i18n="filter.mobile" class="filter-btn px-3.5 py-1.5 rounded-[6px] font-mono text-[11px] border border-[#25303e] bg-[#101722] text-[#94a3b8] hover:text-[#f8fafc] transition-colors">
+            Mobile
+          </button>
+          <button type="button" data-filter="fintech" data-i18n="filter.fintech" class="filter-btn px-3.5 py-1.5 rounded-[6px] font-mono text-[11px] border border-[#25303e] bg-[#101722] text-[#94a3b8] hover:text-[#f8fafc] transition-colors">
+            Fintech &amp; Banking
+          </button>
+          <button type="button" data-filter="backend" data-i18n="filter.backend" class="filter-btn px-3.5 py-1.5 rounded-[6px] font-mono text-[11px] border border-[#25303e] bg-[#101722] text-[#94a3b8] hover:text-[#f8fafc] transition-colors">
+            Backend &amp; Ops
+          </button>
+        </div>
+
+        <!-- Projects 2x2 Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- 1. One by IFG -->
+          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa mobile fintech">
+            <div class="bg-[#122e39] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+              <!-- Top Label + View Toggle -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[10px] text-[#a7c0cb] tracking-wide">01 / CROSS-PLATFORM FINTECH</span>
+                <div class="inline-flex items-center bg-[#0b1d24]/80 border border-[#2b4d5a] rounded-[6px] p-0.5" role="group" aria-label="One by IFG preview mode">
+                  <button type="button" data-one-view="cross" class="one-tab-btn active px-2.5 py-1 rounded-[4px] font-mono text-[10px] bg-[#10b981] text-[#0b0f19] font-medium transition-colors">
+                    Cross-Platform
+                  </button>
+                  <button type="button" data-one-view="mobile" class="one-tab-btn px-2.5 py-1 rounded-[4px] font-mono text-[10px] text-[#a7c0cb] hover:text-[#f8fafc] transition-colors">
+                    Mobile App
+                  </button>
+                  <button type="button" data-one-view="web" class="one-tab-btn px-2.5 py-1 rounded-[4px] font-mono text-[10px] text-[#a7c0cb] hover:text-[#f8fafc] transition-colors">
+                    Web PWA
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preview Stage -->
+              <div class="flex-1 min-h-0 flex items-center justify-center">
+                <!-- Cross-Platform Composition -->
+                <div id="one-view-cross" class="one-view-panel w-full h-full flex items-center justify-center relative">
+                  <div class="relative z-10 -mr-8 sm:-mr-10 w-[110px] sm:w-[124px] shrink-0 rounded-[18px] border-[3px] border-[#5d7c88] bg-[#0b1920] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+                    <img src="assets/one-mobile.jpg" alt="One by IFG Mobile App Preview" class="w-full h-auto block" />
+                  </div>
+                  <div class="flex-1 min-w-0 rounded-[8px] border border-[#5d7c88]/70 bg-[#0b1920] overflow-hidden shadow-2xl flex flex-col">
+                    <div class="bg-[#182730] px-2.5 py-1.5 flex items-center gap-1.5 border-b border-[#2c4450]">
+                      <span class="w-2 h-2 rounded-full bg-[#ef4444]/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-[#f59e0b]/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-[#10b981]/80"></span>
+                      <span class="ml-2 font-mono text-[9px] text-[#94a3b8] truncate">one.ifg.id/home</span>
+                    </div>
+                    <img src="assets/one-web.png" alt="One by IFG Web PWA Preview" class="w-full h-auto max-h-[248px] object-cover object-top block" />
+                  </div>
+                </div>
+
+                <!-- Mobile App Focused -->
+                <div id="one-view-mobile" class="one-view-panel hidden w-full h-full flex items-center justify-center">
+                  <div class="h-[296px] rounded-[22px] border-[3px] border-[#5d7c88] bg-[#0b1920] overflow-hidden shadow-2xl">
+                    <img src="assets/one-mobile.jpg" alt="One by IFG Mobile App" class="h-full w-auto object-contain block" />
+                  </div>
+                </div>
+
+                <!-- Web PWA Focused -->
+                <div id="one-view-web" class="one-view-panel hidden w-full h-full flex items-center justify-center">
+                  <div class="w-full rounded-[8px] border border-[#5d7c88]/70 bg-[#0b1920] overflow-hidden shadow-2xl flex flex-col">
+                    <div class="bg-[#182730] px-3 py-2 flex items-center gap-1.5 border-b border-[#2c4450]">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#10b981]/80"></span>
+                      <span class="ml-2 font-mono text-[10px] text-[#a7c0cb]">https://one.ifg.id/home</span>
+                    </div>
+                    <img src="assets/one-web.png" alt="One by IFG Web PWA" class="w-full h-auto max-h-[256px] object-cover object-top block" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-7 flex flex-col gap-3.5 flex-1">
+              <div class="flex items-center justify-between gap-2.5">
+                <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">One by IFG</h3>
+                <a href="https://one.ifg.id/home" target="_blank" rel="noopener noreferrer" aria-label="Visit One by IFG" class="p-1 rounded hover:bg-[#182230] transition-colors">
+                  <img src="assets/icons/project-arrow.svg" alt="" class="w-[22px] h-[22px]" />
+                </a>
+              </div>
+              <p class="font-medium text-[11px] text-[#94a3b8]">PT Bahana Pembinaan Usaha Indonesia</p>
+              <p data-i18n="p1.desc" class="text-[14px] leading-[1.5] text-[#ccd5e2] min-h-[42px]">
+                Cross-platform financial super-app (Android/iOS) &amp; PWA + Admin Dashboard.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">React Native</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Next.js</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">REST API</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Auth &amp; Session</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="pt-3 mt-auto border-t border-[#25303e]/70 flex flex-wrap items-center gap-2.5">
+                <a href="https://one.ifg.id/home" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[12px] px-3.5 py-2 rounded-[6px] transition-colors">
+                  <span data-i18n="btn.visitPlatform">Visit Platform</span>
+                  <img src="assets/icons/arrow.svg" alt="" class="w-3.5 h-3.5" />
+                </a>
+                <button type="button" data-project-modal="one-ifg" data-i18n="btn.caseStudy" class="inline-flex items-center gap-1.5 bg-[#111925] hover:bg-[#182230] border border-[#25303e] text-[#f8fafc] font-medium text-[12px] px-3.5 py-2 rounded-[6px] transition-colors">
+                  Case Study
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Pinang Connect -->
+          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa fintech">
+            <div class="bg-[#122b27] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+              <!-- Top Label + Confidential Badge -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[10px] text-[#a7c0cb] tracking-wide">02 / ENTERPRISE LENDING</span>
+                <span class="inline-flex items-center gap-1.5 bg-[#0b1f1c]/90 border border-[#1a4a3f] px-2.5 py-1 rounded-[4px] font-mono text-[9px] text-[#62dbb0]">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  CONFIDENTIAL • INTERNAL BANKING SYSTEM
+                </span>
+              </div>
+
+              <!-- Abstract Frosted-Glass Wireframe / Skeleton Dashboard -->
+              <div class="flex-1 min-h-0 flex items-center justify-center">
+                <div class="relative w-full h-[268px] bg-[#101e24] rounded-[8px] border border-[#22413b] overflow-hidden flex shadow-2xl">
+                  <!-- Sidebar Skeleton -->
+                  <div class="w-[96px] bg-[#0d181e] p-3.5 flex flex-col gap-3.5 border-r border-[#1c3338] shrink-0">
+                    <div class="font-bold text-[14px] text-[#ecf9f5]">pinang</div>
+                    <div class="h-2 w-12 rounded bg-[#1b3238]"></div>
+                    <div class="h-2.5 w-16 rounded bg-[#10b981]/40 border border-[#10b981]/40"></div>
+                    <div class="h-2 w-14 rounded bg-[#1b3238]"></div>
+                    <div class="h-2 w-14 rounded bg-[#1b3238]"></div>
+                    <div class="h-2 w-10 rounded bg-[#1b3238]"></div>
+                  </div>
+                  <!-- Main Wireframe Content -->
+                  <div class="flex-1 p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                      <div class="h-3.5 w-32 rounded bg-[#1e383e]"></div>
+                      <span class="font-mono text-[9px] text-[#4ee0ac]">● Real-time Sync</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div class="bg-[#1b3238]/80 rounded-[6px] p-3 flex flex-col gap-2">
+                        <div class="h-2 w-14 rounded bg-[#2d4f57]"></div>
+                        <div class="h-4 w-10 rounded bg-[#e1f7ed]/30"></div>
+                      </div>
+                      <div class="bg-[#1b3238]/80 rounded-[6px] p-3 flex flex-col gap-2">
+                        <div class="h-2 w-14 rounded bg-[#2d4f57]"></div>
+                        <div class="h-4 w-10 rounded bg-[#5de1b1]/30"></div>
+                      </div>
+                    </div>
+                    <div class="space-y-2 mt-1">
+                      <div class="h-5 rounded bg-[#15282e] flex items-center justify-between px-2.5">
+                        <span class="h-2 w-16 rounded bg-[#2c4a52]"></span>
+                        <span class="h-2 w-12 rounded bg-[#2c4a52]"></span>
+                        <span class="h-2 w-10 rounded bg-[#10b981]/50"></span>
+                      </div>
+                      <div class="h-5 rounded bg-[#15282e] flex items-center justify-between px-2.5">
+                        <span class="h-2 w-20 rounded bg-[#2c4a52]"></span>
+                        <span class="h-2 w-12 rounded bg-[#2c4a52]"></span>
+                        <span class="h-2 w-10 rounded bg-[#10b981]/50"></span>
+                      </div>
+                      <div class="h-5 rounded bg-[#15282e] flex items-center justify-between px-2.5">
+                        <span class="h-2 w-14 rounded bg-[#2c4a52]"></span>
+                        <span class="h-2 w-12 rounded bg-[#2c4a52]"></span>
+                        <span class="h-2 w-10 rounded bg-[#f59e0b]/40"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Frosted-Glass Overlay -->
+                  <div class="absolute inset-0 bg-[#0b1917]/35 backdrop-blur-[2.5px] flex items-center justify-center p-4">
+                    <div class="bg-[#0d1f1c]/90 border border-[#1a4a3f] rounded-[8px] px-4 py-3 text-center max-w-[260px] shadow-lg">
+                      <p data-i18n="p2.overlayTitle" class="font-mono text-[10px] text-[#62dbb0] uppercase tracking-wider">Restricted Banking UI</p>
+                      <p data-i18n="p2.overlayDesc" class="text-[11px] text-[#cbd5e1] mt-1">Wireframe representation of internal Konsumtif &amp; Produktif loan workflow.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-7 flex flex-col gap-3.5 flex-1">
+              <div class="flex items-center justify-between gap-2.5">
+                <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">Pinang Connect</h3>
+                <span data-i18n="p2.badge" class="inline-flex items-center gap-1 font-mono text-[10px] text-[#64748b] bg-[#182230] px-2 py-1 rounded" title="Internal Banking System — No Public URL">
+                  Internal
+                </span>
+              </div>
+              <p class="font-medium text-[11px] text-[#94a3b8]">PT Bank Raya Indonesia Tbk</p>
+              <p data-i18n="p2.desc" class="text-[14px] leading-[1.5] text-[#ccd5e2] min-h-[42px]">
+                Internal real-time loan-approval dashboard for Konsumtif &amp; Produktif financing.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Next.js</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">SvelteKit</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Real-time Data</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Security</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="pt-3 mt-auto border-t border-[#25303e]/70 flex flex-wrap items-center gap-2.5">
+                <button type="button" data-project-modal="pinang-connect" data-i18n="btn.viewArch" class="inline-flex items-center gap-1.5 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[12px] px-3.5 py-2 rounded-[6px] transition-colors">
+                  View Architecture
+                </button>
+                <span data-i18n="p2.nda" class="font-mono text-[10px] text-[#64748b]">Public link disabled (NDA)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. SFUND -->
+          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa fintech">
+            <div class="bg-[#1d2939] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+              <!-- Top Label -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] text-[#a7c0cb] tracking-wide">03 / SECURITIES CROWDFUNDING</span>
+                <span class="font-mono text-[10px] text-[#77929c]">LIVE PLATFORM</span>
+              </div>
+
+              <!-- Modern Browser Frame -->
+              <div class="flex-1 min-h-0 flex items-center justify-center">
+                <div class="w-full h-[272px] rounded-[8px] border border-[#36485e] bg-[#0f172a] overflow-hidden shadow-2xl flex flex-col">
+                  <div class="bg-[#162032] px-3 py-2 flex items-center gap-1.5 border-b border-[#29384d]">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#10b981]/80"></span>
+                    <div class="ml-2 flex-1 bg-[#0b111e] rounded px-2.5 py-0.5 font-mono text-[10px] text-[#94a3b8] truncate">
+                      https://sfund.id/
+                    </div>
+                  </div>
+                  <img src="assets/sfund-web.png" alt="SFUND Web Platform Preview" class="w-full flex-1 min-h-0 object-cover object-top" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-7 flex flex-col gap-3.5 flex-1">
+              <div class="flex items-center justify-between gap-2.5">
+                <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">SFUND</h3>
+                <a href="https://sfund.id/" target="_blank" rel="noopener noreferrer" aria-label="Visit SFUND" class="p-1 rounded hover:bg-[#182230] transition-colors">
+                  <img src="assets/icons/project-arrow.svg" alt="" class="w-[22px] h-[22px]" />
+                </a>
+              </div>
+              <p class="font-medium text-[11px] text-[#94a3b8]">PT Surya Fajar Urun Dana</p>
+              <p data-i18n="p3.desc" class="text-[14px] leading-[1.5] text-[#ccd5e2] min-h-[42px]">
+                Securities crowdfunding platform with end-to-end investor &amp; issuer flows.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Next.js</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Laravel</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">SEO</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Accessibility</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="pt-3 mt-auto border-t border-[#25303e]/70 flex flex-wrap items-center gap-2.5">
+                <a href="https://sfund.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[12px] px-3.5 py-2 rounded-[6px] transition-colors">
+                  <span data-i18n="btn.visitPlatform">Visit Platform</span>
+                  <img src="assets/icons/arrow.svg" alt="" class="w-3.5 h-3.5" />
+                </a>
+                <button type="button" data-project-modal="sfund" data-i18n="btn.caseStudy" class="inline-flex items-center gap-1.5 bg-[#111925] hover:bg-[#182230] border border-[#25303e] text-[#f8fafc] font-medium text-[12px] px-3.5 py-2 rounded-[6px] transition-colors">
+                  Case Study
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Pasarnow -->
+          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="backend">
+            <div class="bg-[#2c2923] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+              <!-- Top Label + Archived Badge -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[10px] text-[#d6cec0] tracking-wide">04 / COMMERCE &amp; OPERATIONS</span>
+                <span class="bg-[#1c1914]/90 border border-[#574d3b] px-2.5 py-1 rounded-[4px] font-mono text-[9px] text-[#e5c07b]">
+                  ARCHIVED • 2021–2022
+                </span>
+              </div>
+
+              <!-- System Architecture Diagram Card -->
+              <div class="flex-1 min-h-0 flex items-center justify-center">
+                <div class="w-full h-[268px] rounded-[8px] border border-[#4a4335] bg-[#1a1814] p-4 sm:p-5 flex flex-col justify-between shadow-2xl">
+                  <div class="flex items-center justify-between border-b border-[#332e25] pb-2.5">
+                    <span class="font-mono text-[10px] text-[#e5c07b]">SYSTEM ARCHITECTURE</span>
+                    <span class="font-mono text-[9px] text-[#94a3b8]">B2B / B2C Supply Chain</span>
+                  </div>
+
+                  <!-- Architecture Nodes -->
+                  <div class="flex items-center justify-between gap-2 my-auto">
+                    <!-- Node 1: Node.js API -->
+                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-3 text-center">
+                      <div class="font-mono text-[10px] text-[#62dbb0] font-medium">Node.js API</div>
+                      <div class="text-[10px] text-[#94a3b8] mt-1">REST Services</div>
+                      <div class="text-[9px] text-[#64748b] font-mono mt-0.5">Order &amp; Stock</div>
+                    </div>
+
+                    <!-- Bidirectional Arrow -->
+                    <div class="flex flex-col items-center text-[#94a3b8] shrink-0 px-1">
+                      <span class="font-mono text-[11px] text-[#e5c07b]">⇄</span>
+                    </div>
+
+                    <!-- Node 2: MongoDB -->
+                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-3 text-center">
+                      <div class="font-mono text-[10px] text-[#10b981] font-medium">MongoDB</div>
+                      <div class="text-[10px] text-[#94a3b8] mt-1">Document Store</div>
+                      <div class="text-[9px] text-[#64748b] font-mono mt-0.5">Catalog &amp; Logs</div>
+                    </div>
+
+                    <!-- Bidirectional Arrow -->
+                    <div class="flex flex-col items-center text-[#94a3b8] shrink-0 px-1">
+                      <span class="font-mono text-[11px] text-[#e5c07b]">⇄</span>
+                    </div>
+
+                    <!-- Node 3: Mobile & Ops Dashboard -->
+                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-3 text-center">
+                      <div class="font-mono text-[10px] text-[#f8fafc] font-medium">Mobile &amp; Ops</div>
+                      <div class="text-[10px] text-[#94a3b8] mt-1">Dashboard</div>
+                      <div class="text-[9px] text-[#64748b] font-mono mt-0.5">Fulfillment</div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Telemetry Strip -->
+                  <div class="border-t border-[#332e25] pt-2.5 flex items-center justify-between font-mono text-[9px] text-[#94a3b8]">
+                    <span>• Production Troubleshooting</span>
+                    <span>• Inventory Sync</span>
+                    <span>• Order Pipeline</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-7 flex flex-col gap-3.5 flex-1">
+              <div class="flex items-center justify-between gap-2.5">
+                <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">Pasarnow</h3>
+                <span data-i18n="p4.badge" class="inline-flex items-center gap-1 font-mono text-[10px] text-[#64748b] bg-[#182230] px-2 py-1 rounded">
+                  Archived
+                </span>
+              </div>
+              <p class="font-medium text-[11px] text-[#94a3b8]">PT Usaha Pintar Pratama</p>
+              <p data-i18n="p4.desc" class="text-[14px] leading-[1.5] text-[#ccd5e2] min-h-[42px]">
+                B2B/B2C fresh supply chain platform &amp; internal operations tooling.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Node.js</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">MongoDB</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Backend</span>
+                <span class="bg-[#182230] font-mono text-[10px] text-[#94a3b8] px-[9px] py-[5px] rounded-[4px]">Troubleshooting</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="pt-3 mt-auto border-t border-[#25303e]/70 flex flex-wrap items-center gap-2.5">
+                <button type="button" data-project-modal="pasarnow" data-i18n="btn.viewCaseStudy" class="inline-flex items-center gap-1.5 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[12px] px-3.5 py-2 rounded-[6px] transition-colors">
+                  View Case Study
+                </button>
+                <span data-i18n="p4.archivedNote" class="font-mono text-[10px] text-[#64748b]">Platform archived</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="bg-[#0e1420] w-full">
+      <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] py-16 md:py-[80px] flex flex-col lg:flex-row gap-12 lg:gap-[80px] items-start">
+        <!-- Intro -->
+        <div class="flex flex-col gap-4 lg:w-[328px] shrink-0">
+          <span data-i18n="exp.eyebrow" class="font-mono text-[11px] leading-[1.5] text-[#10b981]">02 / EXPERIENCE</span>
+          <h2 data-i18n="exp.heading" class="font-semibold text-[28px] md:text-[36px] leading-[1.2] tracking-[-1px] text-[#f8fafc]">
+            A foundation in<br />reliable delivery.
+          </h2>
+          <p data-i18n="exp.subtitle" class="text-[15px] leading-[1.5] text-[#94a3b8]">
+            5+ years across financial services, enterprise platforms, and commerce.
+          </p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="flex-1 w-full flex flex-col">
+          <!-- Item 1 -->
+          <div class="flex gap-[22px] items-start">
+            <div class="flex flex-col items-center gap-2.5 pt-[5px] self-stretch w-3 shrink-0">
+              <img src="assets/icons/current-position.svg" alt="" class="w-2 h-2 shrink-0" />
+              <div class="w-px flex-1 bg-[#2a3546]"></div>
+            </div>
+            <div class="flex-1 flex flex-col gap-1.5 pb-8">
+              <div class="flex items-center justify-between gap-2.5 text-[11px]">
+                <span class="font-mono text-[#55d7ae]">Oct 2024 – Present</span>
+                <span class="text-[#94a3b8]">Jakarta</span>
+              </div>
+              <h3 class="font-medium text-[19px] leading-[1.5] text-[#f8fafc]">Frontend Developer</h3>
+              <p class="text-[13px] leading-[1.5] text-[#94a3b8]">PT Bahana Pembinaan Usaha Indonesia (Persero) (IFG)</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex gap-[22px] items-start">
+            <div class="flex flex-col items-center gap-2.5 pt-[5px] self-stretch w-3 shrink-0">
+              <img src="assets/icons/position.svg" alt="" class="w-2 h-2 shrink-0" />
+              <div class="w-px flex-1 bg-[#2a3546]"></div>
+            </div>
+            <div class="flex-1 flex flex-col gap-1.5 pb-8">
+              <div class="flex items-center justify-between gap-2.5 text-[11px] text-[#94a3b8]">
+                <span class="font-mono">Oct 2023 – Oct 2024</span>
+                <span>Jakarta</span>
+              </div>
+              <h3 class="font-medium text-[19px] leading-[1.5] text-[#f8fafc]">Frontend Developer</h3>
+              <p class="text-[13px] leading-[1.5] text-[#94a3b8]">PT Bank Raya Indonesia Tbk</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex gap-[22px] items-start">
+            <div class="flex flex-col items-center gap-2.5 pt-[5px] self-stretch w-3 shrink-0">
+              <img src="assets/icons/position.svg" alt="" class="w-2 h-2 shrink-0" />
+              <div class="w-px flex-1 bg-[#2a3546]"></div>
+            </div>
+            <div class="flex-1 flex flex-col gap-1.5 pb-8">
+              <div class="flex items-center justify-between gap-2.5 text-[11px] text-[#94a3b8]">
+                <span class="font-mono">Jun 2022 – Aug 2023</span>
+                <span>Jakarta</span>
+              </div>
+              <h3 class="font-medium text-[19px] leading-[1.5] text-[#f8fafc]">Frontend Engineer (Fullstack)</h3>
+              <p class="text-[13px] leading-[1.5] text-[#94a3b8]">PT Surya Fajar Urun Dana</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="flex gap-[22px] items-start">
+            <div class="flex flex-col items-center pt-[5px] self-stretch w-3 shrink-0">
+              <img src="assets/icons/position.svg" alt="" class="w-2 h-2 shrink-0" />
+            </div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2.5 text-[11px] text-[#94a3b8]">
+                <span class="font-mono">May 2021 – Aug 2022</span>
+                <span>Jakarta</span>
+              </div>
+              <h3 class="font-medium text-[19px] leading-[1.5] text-[#f8fafc]">Support Engineer &amp; Backend Contributor</h3>
+              <p class="text-[13px] leading-[1.5] text-[#94a3b8]">PT Usaha Pintar Pratama</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] py-16 md:py-[88px]">
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-2.5">
+          <span data-i18n="skills.eyebrow" class="font-mono text-[11px] leading-[1.5] text-[#10b981]">03 / TECHNICAL SKILLS</span>
+          <h2 data-i18n="skills.heading" class="font-semibold text-[28px] md:text-[36px] leading-[1.2] tracking-[-1px] text-[#f8fafc]">
+            The right tools. A full-stack perspective.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 01 Frontend -->
+          <div class="bg-[#101722] border border-[#25303e] rounded-[8px] p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-[10px] text-[#10b981]">01</span>
+              <h3 class="font-semibold text-[16px] text-[#f8fafc]">Frontend</h3>
+            </div>
+            <ul class="font-mono text-[11px] leading-[1.5] text-[#b6c3d4] flex flex-col gap-2.5">
+              <li>React</li>
+              <li>Next.js</li>
+              <li>React Native</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>SvelteKit</li>
+              <li>Vue.js</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </div>
+
+          <!-- 02 Backend & APIs -->
+          <div class="bg-[#101722] border border-[#25303e] rounded-[8px] p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-[10px] text-[#10b981]">02</span>
+              <h3 class="font-semibold text-[16px] text-[#f8fafc]">Backend &amp; APIs</h3>
+            </div>
+            <ul class="font-mono text-[11px] leading-[1.5] text-[#b6c3d4] flex flex-col gap-2.5">
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>Laravel</li>
+              <li>PHP</li>
+              <li>REST API Integration</li>
+            </ul>
+          </div>
+
+          <!-- 03 Databases -->
+          <div class="bg-[#101722] border border-[#25303e] rounded-[8px] p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-[10px] text-[#10b981]">03</span>
+              <h3 class="font-semibold text-[16px] text-[#f8fafc]">Databases</h3>
+            </div>
+            <ul class="font-mono text-[11px] leading-[1.5] text-[#b6c3d4] flex flex-col gap-2.5">
+              <li>MongoDB</li>
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+            </ul>
+          </div>
+
+          <!-- 04 Engineering & Ops -->
+          <div class="bg-[#101722] border border-[#25303e] rounded-[8px] p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-[10px] text-[#10b981]">04</span>
+              <h3 class="font-semibold text-[16px] text-[#f8fafc]">Engineering &amp; Ops</h3>
+            </div>
+            <ul class="font-mono text-[11px] leading-[1.5] text-[#b6c3d4] flex flex-col gap-2.5">
+              <li>Jest</li>
+              <li>Git</li>
+              <li>Auth &amp; Session Management</li>
+              <li>Performance Optimization</li>
+              <li>UAT</li>
+              <li>Production Troubleshooting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-[#0d1b20] w-full">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] pt-16 md:pt-[72px] pb-7 flex flex-col gap-[30px]">
+      <span data-i18n="contact.eyebrow" class="font-mono text-[11px] leading-[1.5] text-[#10b981]">04 / LET’S CONNECT</span>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-[72px]">
+        <div class="flex flex-col gap-[18px] flex-1">
+          <h2 data-i18n="contact.heading" class="font-semibold text-[32px] md:text-[48px] leading-[1.18] tracking-[-1.6px] text-[#f8fafc]">
+            Let's build reliable digital products together.
+          </h2>
+          <p data-i18n="contact.subtitle" class="text-[14px] leading-[1.5] text-[#94a3b8]">
+            Senior Frontend-Focused Fullstack Software Engineer
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="https://linkedin.com/in/awang-medidat/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-[#10b981] hover:bg-[#34d399] text-[#0b0f19] font-semibold text-[14px] px-[22px] py-4 rounded-[6px] transition-colors">
+            <span>LinkedIn</span>
+            <img src="assets/icons/linkedin-external-arrow.svg" alt="" class="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Details + Copy Email -->
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[14px] text-[#c5d2de]">
+        <span>Bogor, Indonesia</span>
+        <span class="font-mono text-[12px] text-[#48636a]">/</span>
+        <a href="tel:+628978057866" class="hover:text-[#10b981] transition-colors">+62 897 805 7866</a>
+        <span class="font-mono text-[12px] text-[#48636a]">/</span>
+        <div class="inline-flex items-center gap-2.5">
+          <a href="mailto:awangmedidat98@gmail.com" class="hover:text-[#10b981] transition-colors">
+            awangmedidat98@gmail.com
+          </a>
+          <button type="button" data-copy-email="awangmedidat98@gmail.com" class="inline-flex items-center gap-1.5 bg-[#11242b] hover:bg-[#17323b] border border-[#294047] text-[#62dbb0] font-mono text-[11px] px-2.5 py-1 rounded-[4px] transition-colors">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="btn.copy">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Signature -->
+      <div class="border-t border-[#294047] pt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <span class="font-bold text-[22px] text-[#f8fafc]">AM.</span>
+        <span class="text-[12px] text-[#94a3b8] flex-1">Awang Medidat</span>
+        <span class="font-mono text-[10px] text-[#94a3b8]">Precision in the details. Reliability at scale.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="modal-backdrop fixed inset-0 bg-[#04070d]/80 backdrop-blur-sm"></div>
+    <div class="modal-panel relative z-10 w-full max-w-2xl bg-[#101722] border border-[#25303e] rounded-[12px] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-[#25303e] flex items-start justify-between gap-4 bg-[#0e1420]">
+        <div>
+          <span id="modal-eyebrow" class="font-mono text-[11px] text-[#10b981] uppercase"></span>
+          <h3 id="modal-title" class="font-semibold text-[22px] text-[#f8fafc] mt-1"></h3>
+          <p id="modal-company" class="text-[12px] text-[#94a3b8] mt-0.5"></p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-2 rounded-[6px] border border-[#25303e] bg-[#111925] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#10b981] transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 text-[14px] leading-[1.6] text-[#ccd5e2]">
+        <!-- Injected dynamically by app.js -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div id="modal-footer" class="px-6 py-4 border-t border-[#25303e] bg-[#0e1420] flex flex-wrap items-center justify-between gap-3">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="flex items-center gap-2.5 bg-[#0d2926] border border-[#1a4a3f] text-[#62dbb0] px-4 py-3 rounded-[8px] shadow-xl font-mono text-[12px]">
+      <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
