@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -87,7 +87,7 @@
     }
   </style>
 </head>
-<body class="bg-[#0b0f19] text-[#f8fafc] selection:bg-[#10b981]/30 selection:text-[#62dbb0]">
+<body class="bg-[#0b0f19] text-[#f8fafc] overflow-x-hidden selection:bg-[#10b981]/30 selection:text-[#62dbb0]">
 
   <!-- Navigation -->
   <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#25303e]/60">
@@ -142,7 +142,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="overflow-x-hidden">
     <!-- Hero & Metrics -->
     <section id="about" class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] pt-12 md:pt-[68px]">
       <div class="flex flex-col items-start gap-7">
@@ -159,7 +159,7 @@
           <p class="font-medium text-[20px] md:text-[25px] leading-[1.5] text-[#94a3b8]">
             Awang Medidat —
           </p>
-          <h1 data-i18n="hero.headline" class="font-semibold text-[36px] sm:text-[48px] lg:text-[66px] leading-[1.11] tracking-[-1.5px] lg:tracking-[-2.5px] text-[#f8fafc]">
+          <h1 data-i18n="hero.headline" class="font-semibold text-[30px] sm:text-[48px] lg:text-[66px] leading-[1.13] sm:leading-[1.11] tracking-[-1.2px] lg:tracking-[-2.5px] text-[#f8fafc]">
             Building Scalable Fintech &amp; Enterprise Web, PWA &amp; Mobile Experiences.
           </h1>
         </div>
@@ -248,19 +248,19 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
           <!-- 1. One by IFG -->
-          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa mobile fintech">
-            <div class="bg-[#122e39] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+          <article class="project-card min-w-0 bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa mobile fintech">
+            <div class="bg-[#122e39] min-h-[330px] sm:h-[400px] p-4 sm:p-6 flex flex-col gap-3.5">
               <!-- Top Label + View Toggle -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-[10px] text-[#a7c0cb] tracking-wide">01 / CROSS-PLATFORM FINTECH</span>
                 <div class="inline-flex items-center bg-[#0b1d24]/80 border border-[#2b4d5a] rounded-[6px] p-0.5" role="group" aria-label="One by IFG preview mode">
-                  <button type="button" data-one-view="cross" class="one-tab-btn active px-2.5 py-1 rounded-[4px] font-mono text-[10px] bg-[#10b981] text-[#0b0f19] font-medium transition-colors">
+                  <button type="button" data-one-view="cross" class="one-tab-btn active px-2 sm:px-2.5 py-1 rounded-[4px] font-mono text-[9px] sm:text-[10px] bg-[#10b981] text-[#0b0f19] font-medium transition-colors">
                     Cross-Platform
                   </button>
-                  <button type="button" data-one-view="mobile" class="one-tab-btn px-2.5 py-1 rounded-[4px] font-mono text-[10px] text-[#a7c0cb] hover:text-[#f8fafc] transition-colors">
+                  <button type="button" data-one-view="mobile" class="one-tab-btn px-2 sm:px-2.5 py-1 rounded-[4px] font-mono text-[9px] sm:text-[10px] text-[#a7c0cb] hover:text-[#f8fafc] transition-colors">
                     Mobile App
                   </button>
-                  <button type="button" data-one-view="web" class="one-tab-btn px-2.5 py-1 rounded-[4px] font-mono text-[10px] text-[#a7c0cb] hover:text-[#f8fafc] transition-colors">
+                  <button type="button" data-one-view="web" class="one-tab-btn px-2 sm:px-2.5 py-1 rounded-[4px] font-mono text-[9px] sm:text-[10px] text-[#a7c0cb] hover:text-[#f8fafc] transition-colors">
                     Web PWA
                   </button>
                 </div>
@@ -270,7 +270,7 @@
               <div class="flex-1 min-h-0 flex items-center justify-center">
                 <!-- Cross-Platform Composition -->
                 <div id="one-view-cross" class="one-view-panel w-full h-full flex items-center justify-center relative">
-                  <div class="relative z-10 -mr-8 sm:-mr-10 w-[110px] sm:w-[124px] shrink-0 rounded-[18px] border-[3px] border-[#5d7c88] bg-[#0b1920] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+                  <div class="relative z-10 -mr-5 sm:-mr-10 w-[88px] sm:w-[124px] shrink-0 rounded-[14px] sm:rounded-[18px] border-[2px] sm:border-[3px] border-[#5d7c88] bg-[#0b1920] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
                     <img src="assets/one-mobile.jpg" alt="One by IFG Mobile App Preview" class="w-full h-auto block" />
                   </div>
                   <div class="flex-1 min-w-0 rounded-[8px] border border-[#5d7c88]/70 bg-[#0b1920] overflow-hidden shadow-2xl flex flex-col">
@@ -280,13 +280,13 @@
                       <span class="w-2 h-2 rounded-full bg-[#10b981]/80"></span>
                       <span class="ml-2 font-mono text-[9px] text-[#94a3b8] truncate">one.ifg.id/home</span>
                     </div>
-                    <img src="assets/one-web.png" alt="One by IFG Web PWA Preview" class="w-full h-auto max-h-[248px] object-cover object-top block" />
+                    <img src="assets/one-web.png" alt="One by IFG Web PWA Preview" class="w-full h-auto max-h-[200px] sm:max-h-[248px] object-cover object-top block" />
                   </div>
                 </div>
 
                 <!-- Mobile App Focused -->
                 <div id="one-view-mobile" class="one-view-panel hidden w-full h-full flex items-center justify-center">
-                  <div class="h-[296px] rounded-[22px] border-[3px] border-[#5d7c88] bg-[#0b1920] overflow-hidden shadow-2xl">
+                  <div class="h-[240px] sm:h-[296px] rounded-[18px] sm:rounded-[22px] border-[3px] border-[#5d7c88] bg-[#0b1920] overflow-hidden shadow-2xl">
                     <img src="assets/one-mobile.jpg" alt="One by IFG Mobile App" class="h-full w-auto object-contain block" />
                   </div>
                 </div>
@@ -298,16 +298,16 @@
                       <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80"></span>
                       <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80"></span>
                       <span class="w-2.5 h-2.5 rounded-full bg-[#10b981]/80"></span>
-                      <span class="ml-2 font-mono text-[10px] text-[#a7c0cb]">https://one.ifg.id/home</span>
+                      <span class="ml-2 font-mono text-[10px] text-[#a7c0cb] truncate">https://one.ifg.id/home</span>
                     </div>
-                    <img src="assets/one-web.png" alt="One by IFG Web PWA" class="w-full h-auto max-h-[256px] object-cover object-top block" />
+                    <img src="assets/one-web.png" alt="One by IFG Web PWA" class="w-full h-auto max-h-[210px] sm:max-h-[256px] object-cover object-top block" />
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Card Details -->
-            <div class="p-7 flex flex-col gap-3.5 flex-1">
+            <div class="p-5 sm:p-7 flex flex-col gap-3.5 flex-1">
               <div class="flex items-center justify-between gap-2.5">
                 <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">One by IFG</h3>
                 <a href="https://one.ifg.id/home" target="_blank" rel="noopener noreferrer" aria-label="Visit One by IFG" class="p-1 rounded hover:bg-[#182230] transition-colors">
@@ -341,13 +341,13 @@
           </article>
 
           <!-- 2. Pinang Connect -->
-          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa fintech">
-            <div class="bg-[#122b27] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+          <article class="project-card min-w-0 bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa fintech">
+            <div class="bg-[#122b27] min-h-[340px] sm:h-[400px] p-4 sm:p-6 flex flex-col gap-3.5">
               <!-- Top Label + Confidential Badge -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-[10px] text-[#a7c0cb] tracking-wide">02 / ENTERPRISE LENDING</span>
-                <span class="inline-flex items-center gap-1.5 bg-[#0b1f1c]/90 border border-[#1a4a3f] px-2.5 py-1 rounded-[4px] font-mono text-[9px] text-[#62dbb0]">
-                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <span class="inline-flex items-center gap-1.5 bg-[#0b1f1c]/90 border border-[#1a4a3f] px-2 sm:px-2.5 py-1 rounded-[4px] font-mono text-[8px] sm:text-[9px] text-[#62dbb0]">
+                  <svg class="w-2.5 h-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
                   CONFIDENTIAL • INTERNAL BANKING SYSTEM
@@ -356,15 +356,15 @@
 
               <!-- Abstract Frosted-Glass Wireframe / Skeleton Dashboard -->
               <div class="flex-1 min-h-0 flex items-center justify-center">
-                <div class="relative w-full h-[268px] bg-[#101e24] rounded-[8px] border border-[#22413b] overflow-hidden flex shadow-2xl">
+                <div class="relative w-full min-h-[240px] sm:h-[268px] bg-[#101e24] rounded-[8px] border border-[#22413b] overflow-hidden flex shadow-2xl">
                   <!-- Sidebar Skeleton -->
-                  <div class="w-[96px] bg-[#0d181e] p-3.5 flex flex-col gap-3.5 border-r border-[#1c3338] shrink-0">
-                    <div class="font-bold text-[14px] text-[#ecf9f5]">pinang</div>
-                    <div class="h-2 w-12 rounded bg-[#1b3238]"></div>
-                    <div class="h-2.5 w-16 rounded bg-[#10b981]/40 border border-[#10b981]/40"></div>
-                    <div class="h-2 w-14 rounded bg-[#1b3238]"></div>
-                    <div class="h-2 w-14 rounded bg-[#1b3238]"></div>
-                    <div class="h-2 w-10 rounded bg-[#1b3238]"></div>
+                  <div class="w-[68px] sm:w-[96px] bg-[#0d181e] p-2.5 sm:p-3.5 flex flex-col gap-3 sm:gap-3.5 border-r border-[#1c3338] shrink-0">
+                    <div class="font-bold text-[12px] sm:text-[14px] text-[#ecf9f5]">pinang</div>
+                    <div class="h-2 w-10 sm:w-12 rounded bg-[#1b3238]"></div>
+                    <div class="h-2.5 w-12 sm:w-16 rounded bg-[#10b981]/40 border border-[#10b981]/40"></div>
+                    <div class="h-2 w-11 sm:w-14 rounded bg-[#1b3238]"></div>
+                    <div class="h-2 w-11 sm:w-14 rounded bg-[#1b3238]"></div>
+                    <div class="h-2 w-8 sm:w-10 rounded bg-[#1b3238]"></div>
                   </div>
                   <!-- Main Wireframe Content -->
                   <div class="flex-1 p-4 flex flex-col gap-3">
@@ -412,7 +412,7 @@
             </div>
 
             <!-- Card Details -->
-            <div class="p-7 flex flex-col gap-3.5 flex-1">
+            <div class="p-5 sm:p-7 flex flex-col gap-3.5 flex-1">
               <div class="flex items-center justify-between gap-2.5">
                 <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">Pinang Connect</h3>
                 <span data-i18n="p2.badge" class="inline-flex items-center gap-1 font-mono text-[10px] text-[#64748b] bg-[#182230] px-2 py-1 rounded" title="Internal Banking System — No Public URL">
@@ -443,8 +443,8 @@
           </article>
 
           <!-- 3. SFUND -->
-          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa fintech">
-            <div class="bg-[#1d2939] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+          <article class="project-card min-w-0 bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="web-pwa fintech">
+            <div class="bg-[#1d2939] min-h-[300px] sm:h-[400px] p-4 sm:p-6 flex flex-col gap-3.5">
               <!-- Top Label -->
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-[10px] text-[#a7c0cb] tracking-wide">03 / SECURITIES CROWDFUNDING</span>
@@ -453,7 +453,7 @@
 
               <!-- Modern Browser Frame -->
               <div class="flex-1 min-h-0 flex items-center justify-center">
-                <div class="w-full h-[272px] rounded-[8px] border border-[#36485e] bg-[#0f172a] overflow-hidden shadow-2xl flex flex-col">
+                <div class="w-full h-[210px] sm:h-[272px] rounded-[8px] border border-[#36485e] bg-[#0f172a] overflow-hidden shadow-2xl flex flex-col">
                   <div class="bg-[#162032] px-3 py-2 flex items-center gap-1.5 border-b border-[#29384d]">
                     <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80"></span>
@@ -468,7 +468,7 @@
             </div>
 
             <!-- Card Details -->
-            <div class="p-7 flex flex-col gap-3.5 flex-1">
+            <div class="p-5 sm:p-7 flex flex-col gap-3.5 flex-1">
               <div class="flex items-center justify-between gap-2.5">
                 <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">SFUND</h3>
                 <a href="https://sfund.id/" target="_blank" rel="noopener noreferrer" aria-label="Visit SFUND" class="p-1 rounded hover:bg-[#182230] transition-colors">
@@ -502,8 +502,8 @@
           </article>
 
           <!-- 4. Pasarnow -->
-          <article class="project-card bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="backend">
-            <div class="bg-[#2c2923] h-[380px] sm:h-[400px] p-5 sm:p-6 flex flex-col gap-3.5">
+          <article class="project-card min-w-0 bg-[#101722] border border-[#25303e] rounded-[12px] overflow-hidden flex flex-col" data-categories="backend">
+            <div class="bg-[#2c2923] min-h-[360px] sm:h-[400px] p-4 sm:p-6 flex flex-col gap-3.5">
               <!-- Top Label + Archived Badge -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-[10px] text-[#d6cec0] tracking-wide">04 / COMMERCE &amp; OPERATIONS</span>
@@ -514,48 +514,48 @@
 
               <!-- System Architecture Diagram Card -->
               <div class="flex-1 min-h-0 flex items-center justify-center">
-                <div class="w-full h-[268px] rounded-[8px] border border-[#4a4335] bg-[#1a1814] p-4 sm:p-5 flex flex-col justify-between shadow-2xl">
-                  <div class="flex items-center justify-between border-b border-[#332e25] pb-2.5">
+                <div class="w-full min-h-[268px] sm:h-[268px] rounded-[8px] border border-[#4a4335] bg-[#1a1814] p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-2xl">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#332e25] pb-2.5">
                     <span class="font-mono text-[10px] text-[#e5c07b]">SYSTEM ARCHITECTURE</span>
                     <span class="font-mono text-[9px] text-[#94a3b8]">B2B / B2C Supply Chain</span>
                   </div>
 
                   <!-- Architecture Nodes -->
-                  <div class="flex items-center justify-between gap-2 my-auto">
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-2 my-auto">
                     <!-- Node 1: Node.js API -->
-                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-3 text-center">
+                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-2.5 sm:p-3 text-center">
                       <div class="font-mono text-[10px] text-[#62dbb0] font-medium">Node.js API</div>
-                      <div class="text-[10px] text-[#94a3b8] mt-1">REST Services</div>
+                      <div class="text-[10px] text-[#94a3b8] mt-0.5 sm:mt-1">REST Services</div>
                       <div class="text-[9px] text-[#64748b] font-mono mt-0.5">Order &amp; Stock</div>
                     </div>
 
                     <!-- Bidirectional Arrow -->
                     <div class="flex flex-col items-center text-[#94a3b8] shrink-0 px-1">
-                      <span class="font-mono text-[11px] text-[#e5c07b]">⇄</span>
+                      <span class="font-mono text-[11px] text-[#e5c07b] inline-block rotate-90 sm:rotate-0">⇄</span>
                     </div>
 
                     <!-- Node 2: MongoDB -->
-                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-3 text-center">
+                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-2.5 sm:p-3 text-center">
                       <div class="font-mono text-[10px] text-[#10b981] font-medium">MongoDB</div>
-                      <div class="text-[10px] text-[#94a3b8] mt-1">Document Store</div>
+                      <div class="text-[10px] text-[#94a3b8] mt-0.5 sm:mt-1">Document Store</div>
                       <div class="text-[9px] text-[#64748b] font-mono mt-0.5">Catalog &amp; Logs</div>
                     </div>
 
                     <!-- Bidirectional Arrow -->
                     <div class="flex flex-col items-center text-[#94a3b8] shrink-0 px-1">
-                      <span class="font-mono text-[11px] text-[#e5c07b]">⇄</span>
+                      <span class="font-mono text-[11px] text-[#e5c07b] inline-block rotate-90 sm:rotate-0">⇄</span>
                     </div>
 
                     <!-- Node 3: Mobile & Ops Dashboard -->
-                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-3 text-center">
+                    <div class="flex-1 bg-[#25221b] border border-[#4a4335] rounded-[6px] p-2.5 sm:p-3 text-center">
                       <div class="font-mono text-[10px] text-[#f8fafc] font-medium">Mobile &amp; Ops</div>
-                      <div class="text-[10px] text-[#94a3b8] mt-1">Dashboard</div>
+                      <div class="text-[10px] text-[#94a3b8] mt-0.5 sm:mt-1">Dashboard</div>
                       <div class="text-[9px] text-[#64748b] font-mono mt-0.5">Fulfillment</div>
                     </div>
                   </div>
 
                   <!-- Bottom Telemetry Strip -->
-                  <div class="border-t border-[#332e25] pt-2.5 flex items-center justify-between font-mono text-[9px] text-[#94a3b8]">
+                  <div class="border-t border-[#332e25] pt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] text-[#94a3b8]">
                     <span>• Production Troubleshooting</span>
                     <span>• Inventory Sync</span>
                     <span>• Order Pipeline</span>
@@ -565,7 +565,7 @@
             </div>
 
             <!-- Card Details -->
-            <div class="p-7 flex flex-col gap-3.5 flex-1">
+            <div class="p-5 sm:p-7 flex flex-col gap-3.5 flex-1">
               <div class="flex items-center justify-between gap-2.5">
                 <h3 class="font-semibold text-[24px] leading-[1.3] text-[#f8fafc]">Pasarnow</h3>
                 <span data-i18n="p4.badge" class="inline-flex items-center gap-1 font-mono text-[10px] text-[#64748b] bg-[#182230] px-2 py-1 rounded">
@@ -759,7 +759,7 @@
   </main>
 
   <!-- Contact & Footer -->
-  <footer id="contact" class="bg-[#0d1b20] w-full">
+  <footer id="contact" class="bg-[#0d1b20] w-full overflow-x-hidden">
     <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[112px] pt-16 md:pt-[72px] pb-7 flex flex-col gap-[30px]">
       <span data-i18n="contact.eyebrow" class="font-mono text-[11px] leading-[1.5] text-[#10b981]">04 / LET’S CONNECT</span>
 
